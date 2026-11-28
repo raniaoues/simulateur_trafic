@@ -1,0 +1,32 @@
+Name: traffic-simulator
+Version: 1.0.0
+Summary: Package Python de simulation de trafic routier
+Home-page: 
+Author: PRÉNOM NOM
+Author-email: 
+License: 
+Location: /tmp/venv_test/lib/python3.12/site-packages
+Requires: matplotlib
+Required-by: 
+
+=== python client.py (venv propre, répertoire hors projet) ===
+Version du package : 1.0.0
+Importé depuis     : /tmp/venv_test/lib/python3.12/site-packages/simulateur
+Réseau chargé : 6 routes, 60 véhicules
+Erreur attendue : route inconnue : 'R99'
+États intermédiaires exportés : ['etat_tour_0010.json', 'etat_tour_0020.json', 'etat_tour_0030.json']
+
+=== RAPPORT DE SIMULATION ===
+Vitesse moyenne      : 57.31 km/h
+Temps moyen / route  : 268.8 s
+Zones de congestion  : aucune
+
+Vitesse moyenne par route :
+  R1 : 38.4 km/h
+  R2 : 38.6 km/h
+  R3 : 61.3 km/h
+  R4 : 41.0 km/h
+  R5 : 82.7 km/h
+  R6 : 81.8 km/h
+JSON enregistré : /tmp/tmpnjwy44t1/resume.json
+Réseau manuel : {'Rue1': 3}

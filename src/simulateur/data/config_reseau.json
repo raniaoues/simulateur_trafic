@@ -1,0 +1,12 @@
+{
+  "intersections": ["A", "B", "C", "D"],
+  "routes": [
+    {"nom": "R1", "longueur": 3.0, "limite_vitesse": 50, "debut": "A", "fin": "B"},
+    {"nom": "R2", "longueur": 2.5, "limite_vitesse": 50, "debut": "B", "fin": "C"},
+    {"nom": "R3", "longueur": 4.0, "limite_vitesse": 70, "debut": "C", "fin": "D"},
+    {"nom": "R4", "longueur": 3.5, "limite_vitesse": 50, "debut": "D", "fin": "A"},
+    {"nom": "R5", "longueur": 5.0, "limite_vitesse": 90, "debut": "A", "fin": "C"},
+    {"nom": "R6", "longueur": 5.0, "limite_vitesse": 90, "debut": "C", "fin": "A"}
+  ],
+  "vehicules": {"nombre": 60, "graine": 42}
+}

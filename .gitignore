@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+build/
+*.egg-info/
+.venv/
+test_env/
+perf/cython_kernels/*.c
+perf/cython_kernels/*.so
+perf/cython_kernels/build/

@@ -1,0 +1,18 @@
+Fri Nov 27 01:45:16 2026    /tmp/avant.prof
+
+         18464375 function calls (18464374 primitive calls) in 3.632 seconds
+
+   Ordered by: internal time
+   List reduced from 144 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    28604    1.165    0.000    2.200    0.000 {built-in method builtins.any}
+ 13396933    1.035    0.000    1.035    0.000 /home/claude/work/simulateur_trafic/src/simulateur/models/route.py:83(<genexpr>)
+   908114    0.418    0.000    0.693    0.000 /home/claude/work/simulateur_trafic/src/simulateur/_validation.py:14(verifier_nombre)
+   900000    0.331    0.000    1.012    0.000 /home/claude/work/simulateur_trafic/src/simulateur/models/vehicule.py:59(avancer)
+  1816349    0.176    0.000    0.176    0.000 {built-in method builtins.isinstance}
+     1800    0.167    0.000    1.196    0.001 /home/claude/work/simulateur_trafic/src/simulateur/models/route.py:88(mettre_a_jour_vehicules)
+   908114    0.099    0.000    0.099    0.000 {built-in method math.isfinite}
+      300    0.036    0.000    3.372    0.011 /home/claude/work/simulateur_trafic/src/simulateur/models/reseau.py:171(mettre_a_jour)
+
+

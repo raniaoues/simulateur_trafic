@@ -1,0 +1,17 @@
+         2428250 function calls (2428249 primitive calls) in 0.790 seconds
+
+   Ordered by: internal time
+   List reduced from 145 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1800    0.272    0.000    0.575    0.000 /home/claude/work/simulateur_trafic/src/simulateur/models/route.py:90(mettre_a_jour_vehicules)
+   900000    0.177    0.000    0.177    0.000 /home/claude/work/simulateur_trafic/src/simulateur/models/vehicule.py:78(_deplacer)
+   959026    0.112    0.000    0.112    0.000 {method 'append' of 'list' objects}
+      300    0.031    0.000    0.749    0.002 /home/claude/work/simulateur_trafic/src/simulateur/models/reseau.py:171(mettre_a_jour)
+    28604    0.027    0.000    0.044    0.000 /home/claude/work/simulateur_trafic/src/simulateur/models/route.py:73(ajouter_vehicule)
+    28604    0.022    0.000    0.033    0.000 /usr/lib/python3.12/random.py:242(_randbelow_with_getrandbits)
+    28604    0.019    0.000    0.057    0.000 /usr/lib/python3.12/random.py:341(choice)
+    29204    0.017    0.000    0.039    0.000 /home/claude/work/simulateur_trafic/src/simulateur/models/route.py:63(vitesse_courante)
+
+
+

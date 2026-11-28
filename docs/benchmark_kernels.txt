@@ -1,0 +1,6 @@
+200,000 véhicules x 20 pas
+
+moteur         temps (s)   accélération   identique
+Python pur        1.5088           1.0x        True
+Cython            0.0059         257.3x        True
+Numba             0.0030         507.4x        True

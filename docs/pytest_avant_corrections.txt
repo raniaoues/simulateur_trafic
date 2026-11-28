@@ -1,0 +1,978 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /home/claude/avant_run
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 153 items
+
+tests/test_analyseur.py::test_enregistrer_ajoute_une_ligne_par_route PASSED [  0%]
+tests/test_analyseur.py::test_vitesse_moyenne_globale_et_par_route PASSED [  1%]
+tests/test_analyseur.py::test_zone_de_congestion_detectee PASSED         [  1%]
+tests/test_analyseur.py::test_aucune_congestion_sur_reseau_fluide PASSED [  2%]
+tests/test_analyseur.py::test_temps_parcours_moyen PASSED                [  3%]
+tests/test_analyseur.py::test_resume_contient_les_trois_indicateurs PASSED [  3%]
+tests/test_analyseur.py::test_vitesse_moyenne_sans_donnee PASSED         [  4%]
+tests/test_analyseur.py::test_vitesse_moyenne_route_inconnue PASSED      [  5%]
+tests/test_analyseur.py::test_zones_congestion_avant_toute_simulation FAILED [  5%]
+tests/test_analyseur.py::test_temps_parcours_moyen_avant_toute_simulation FAILED [  6%]
+tests/test_analyseur.py::test_temps_parcours_moyen_sans_trajet_termine PASSED [  7%]
+tests/test_analyseur.py::test_resume_avant_toute_simulation FAILED       [  7%]
+tests/test_analyseur.py::test_seuil_de_congestion_inclus PASSED          [  8%]
+tests/test_analyseur.py::test_seuil_de_congestion_non_positif_refuse[-1] FAILED [  9%]
+tests/test_analyseur.py::test_seuil_de_congestion_non_positif_refuse[0] FAILED [  9%]
+tests/test_analyseur.py::test_seuil_de_congestion_non_numerique_refuse PASSED [ 10%]
+tests/test_analyseur.py::test_le_resume_est_serialisable_en_json PASSED  [ 11%]
+tests/test_analyseur.py::test_vitesse_moyenne_comprise_entre_0_et_la_limite_max PASSED [ 11%]
+tests/test_analyseur.py::test_moyenne_globale_est_entre_min_et_max_des_moyennes_par_route PASSED [ 12%]
+tests/test_reseau.py::test_ajouter_route_enregistre_route_et_intersections PASSED [ 13%]
+tests/test_reseau.py::test_generer_vehicules_cree_le_bon_nombre PASSED   [ 13%]
+tests/test_reseau.py::test_vehicules_generes_ont_des_positions_valides PASSED [ 14%]
+tests/test_reseau.py::test_depuis_config_charge_routes_et_vehicules PASSED [ 15%]
+tests/test_reseau.py::test_vehicule_change_de_route_a_l_intersection PASSED [ 15%]
+tests/test_reseau.py::test_generer_zero_vehicule PASSED                  [ 16%]
+tests/test_reseau.py::test_generer_un_seul_vehicule PASSED               [ 16%]
+tests/test_reseau.py::test_identifiants_uniques_apres_deux_generations FAILED [ 17%]
+tests/test_reseau.py::test_meme_graine_meme_reseau PASSED                [ 18%]
+tests/test_reseau.py::test_mise_a_jour_sans_vehicule PASSED              [ 18%]
+tests/test_reseau.py::test_vehicule_arrive_en_cul_de_sac_n_est_pas_perdu FAILED [ 19%]
+tests/test_reseau.py::test_route_en_double_refusee FAILED                [ 20%]
+tests/test_reseau.py::test_ajouter_un_objet_qui_n_est_pas_une_route FAILED [ 20%]
+tests/test_reseau.py::test_generer_nombre_negatif_refuse FAILED          [ 21%]
+tests/test_reseau.py::test_generer_nombre_non_entier_refuse[2.5] PASSED  [ 22%]
+tests/test_reseau.py::test_generer_nombre_non_entier_refuse[10] PASSED   [ 22%]
+tests/test_reseau.py::test_generer_nombre_non_entier_refuse[None] PASSED [ 23%]
+tests/test_reseau.py::test_generer_sans_route_refuse FAILED              [ 24%]
+tests/test_reseau.py::test_config_inexistante PASSED                     [ 24%]
+tests/test_reseau.py::test_config_json_invalide PASSED                   [ 25%]
+tests/test_reseau.py::test_config_sans_section_routes FAILED             [ 26%]
+tests/test_reseau.py::test_config_route_incomplete FAILED                [ 26%]
+tests/test_reseau.py::test_config_nombre_de_vehicules_negatif FAILED     [ 27%]
+tests/test_reseau.py::test_config_route_avec_longueur_nulle FAILED       [ 28%]
+tests/test_reseau.py::test_mettre_a_jour_delta_t_negatif FAILED          [ 28%]
+tests/test_reseau.py::test_les_vehicules_sont_conserves_a_chaque_pas PASSED [ 29%]
+tests/test_reseau.py::test_un_vehicule_n_est_que_sur_une_seule_route PASSED [ 30%]
+tests/test_reseau.py::test_le_vehicule_prend_une_route_partant_de_l_intersection_d_arrivee PASSED [ 30%]
+tests/test_reseau.py::test_config_route_vers_intersection_non_declaree FAILED [ 31%]
+tests/test_reseau.py::test_vitesse_du_vehicule_adaptee_a_la_nouvelle_route FAILED [ 32%]
+tests/test_route.py::test_creation_conserve_les_attributs PASSED         [ 32%]
+tests/test_route.py::test_densite_est_nombre_de_vehicules_par_km PASSED  [ 33%]
+tests/test_route.py::test_route_vide_roule_a_la_limite PASSED            [ 33%]
+tests/test_route.py::test_ajouter_vehicule_met_a_jour_la_route_du_vehicule PASSED [ 34%]
+tests/test_route.py::test_mettre_a_jour_fait_avancer_et_fixe_la_vitesse PASSED [ 35%]
+tests/test_route.py::test_mettre_a_jour_retire_et_retourne_les_vehicules_arrives PASSED [ 35%]
+tests/test_route.py::test_vitesse_plancher_a_10_pourcent_de_la_limite PASSED [ 36%]
+tests/test_route.py::test_densite_egale_a_densite_max_donne_le_plancher PASSED [ 37%]
+tests/test_route.py::test_mettre_a_jour_route_vide_retourne_liste_vide PASSED [ 37%]
+tests/test_route.py::test_mettre_a_jour_avec_delta_t_nul PASSED          [ 38%]
+tests/test_route.py::test_tous_les_vehicules_arrivent_en_meme_temps PASSED [ 39%]
+tests/test_route.py::test_route_tres_courte_acceptee PASSED              [ 39%]
+tests/test_route.py::test_longueur_non_positive_refusee[0] FAILED        [ 40%]
+tests/test_route.py::test_longueur_non_positive_refusee[-1] FAILED       [ 41%]
+tests/test_route.py::test_longueur_non_positive_refusee[-0.5] FAILED     [ 41%]
+tests/test_route.py::test_limite_de_vitesse_non_positive_refusee[0] FAILED [ 42%]
+tests/test_route.py::test_limite_de_vitesse_non_positive_refusee[-10] FAILED [ 43%]
+tests/test_route.py::test_longueur_non_numerique_refusee FAILED          [ 43%]
+tests/test_route.py::test_limite_non_numerique_refusee FAILED            [ 44%]
+tests/test_route.py::test_nom_vide_refuse[] FAILED                       [ 45%]
+tests/test_route.py::test_nom_vide_refuse[   ] FAILED                    [ 45%]
+tests/test_route.py::test_intersection_vide_refusee[-B] FAILED           [ 46%]
+tests/test_route.py::test_intersection_vide_refusee[A-] FAILED           [ 47%]
+tests/test_route.py::test_ajouter_none_refuse FAILED                     [ 47%]
+tests/test_route.py::test_ajouter_deux_fois_le_meme_vehicule_refuse FAILED [ 48%]
+tests/test_route.py::test_mettre_a_jour_delta_t_negatif_refuse FAILED    [ 49%]
+tests/test_route.py::test_mettre_a_jour_delta_t_non_numerique_refuse FAILED [ 49%]
+tests/test_route.py::test_la_vitesse_decroit_avec_le_nombre_de_vehicules PASSED [ 50%]
+tests/test_route.py::test_la_vitesse_reste_entre_10_pourcent_et_100_pourcent_de_la_limite PASSED [ 50%]
+tests/test_route.py::test_tous_les_vehicules_recoivent_la_meme_vitesse PASSED [ 51%]
+tests/test_route.py::test_les_vehicules_arrives_ont_atteint_la_fin PASSED [ 52%]
+tests/test_simulation.py::test_simulation_valide_retourne_un_analyseur PASSED [ 52%]
+tests/test_simulation.py::test_historique_a_une_ligne_par_tour_et_par_route PASSED [ 53%]
+tests/test_simulation.py::test_le_temps_simule_vaut_tours_fois_delta_t PASSED [ 54%]
+tests/test_simulation.py::test_aucun_vehicule_perdu_pendant_la_simulation PASSED [ 54%]
+tests/test_simulation.py::test_affichage_periodique PASSED               [ 55%]
+tests/test_simulation.py::test_aucun_affichage_par_defaut PASSED         [ 56%]
+tests/test_simulation.py::test_un_seul_tour PASSED                       [ 56%]
+tests/test_simulation.py::test_tres_grand_pas_de_temps_reste_coherent PASSED [ 57%]
+tests/test_simulation.py::test_tres_petit_pas_de_temps PASSED            [ 58%]
+tests/test_simulation.py::test_delta_t_flottant_accepte PASSED           [ 58%]
+tests/test_simulation.py::test_appels_successifs_continuent_la_simulation FAILED [ 59%]
+tests/test_simulation.py::test_reseau_sans_issue_conserve_les_vehicules FAILED [ 60%]
+tests/test_simulation.py::test_nombre_de_tours_non_positif_refuse[0] FAILED [ 60%]
+tests/test_simulation.py::test_nombre_de_tours_non_positif_refuse[-1] FAILED [ 61%]
+tests/test_simulation.py::test_nombre_de_tours_non_positif_refuse[-100] FAILED [ 62%]
+tests/test_simulation.py::test_nombre_de_tours_non_entier_refuse[2.5] PASSED [ 62%]
+tests/test_simulation.py::test_nombre_de_tours_non_entier_refuse[10] PASSED [ 63%]
+tests/test_simulation.py::test_nombre_de_tours_non_entier_refuse[None] PASSED [ 64%]
+tests/test_simulation.py::test_delta_t_non_positif_refuse[0] FAILED      [ 64%]
+tests/test_simulation.py::test_delta_t_non_positif_refuse[-1] FAILED     [ 65%]
+tests/test_simulation.py::test_delta_t_non_positif_refuse[-60] FAILED    [ 66%]
+tests/test_simulation.py::test_delta_t_non_numerique_refuse[60] PASSED   [ 66%]
+tests/test_simulation.py::test_delta_t_non_numerique_refuse[None] PASSED [ 67%]
+tests/test_simulation.py::test_afficher_toutes_negatif_refuse FAILED     [ 67%]
+tests/test_simulation.py::test_parametres_invalides_ne_modifient_pas_l_etat FAILED [ 68%]
+tests/test_simulation.py::test_fichier_de_configuration_inexistant PASSED [ 69%]
+tests/test_simulation.py::test_deplacement_vitesse_fois_temps PASSED     [ 69%]
+tests/test_simulation.py::test_un_vehicule_ne_recule_jamais_sur_sa_route PASSED [ 70%]
+tests/test_simulation.py::test_la_simulation_est_reproductible PASSED    [ 71%]
+tests/test_simulation.py::test_positions_et_vitesses_respectent_les_limites_du_reseau FAILED [ 71%]
+tests/test_simulation.py::test_trajets_consecutifs_sont_connectes_par_une_intersection PASSED [ 72%]
+tests/test_simulation.py::test_vitesses_enregistrees_respectent_les_limites PASSED [ 73%]
+tests/test_simulation.py::test_nombre_de_vehicules_enregistres_egale_nombre_total PASSED [ 73%]
+tests/test_sortie.py::test_export_csv_contient_en_tete_et_toutes_les_lignes PASSED [ 74%]
+tests/test_sortie.py::test_export_json_reprend_le_resume PASSED          [ 75%]
+tests/test_sortie.py::test_export_csv_historique_vide_ne_plante_pas FAILED [ 75%]
+tests/test_sortie.py::test_export_vers_dossier_inexistant PASSED         [ 76%]
+tests/test_sortie.py::test_console_affiche_le_rapport PASSED             [ 77%]
+tests/test_sortie.py::test_console_analyseur_vide_ne_plante_pas FAILED   [ 77%]
+tests/test_sortie.py::test_graphique_cree_un_fichier_image PASSED        [ 78%]
+tests/test_sortie.py::test_graphique_sans_donnees_refuse FAILED          [ 79%]
+tests/test_vehicule.py::test_creation_valeurs_par_defaut PASSED          [ 79%]
+tests/test_vehicule.py::test_avancer_une_minute_a_60_kmh_parcourt_1_km PASSED [ 80%]
+tests/test_vehicule.py::test_avancer_retourne_false_avant_la_fin PASSED  [ 81%]
+tests/test_vehicule.py::test_avancer_retourne_true_quand_la_fin_est_depassee PASSED [ 81%]
+tests/test_vehicule.py::test_temps_sur_route_s_accumule PASSED           [ 82%]
+tests/test_vehicule.py::test_changer_de_route_enregistre_historique_et_reinitialise PASSED [ 83%]
+tests/test_vehicule.py::test_repr_contient_identifiant_route_et_position PASSED [ 83%]
+tests/test_vehicule.py::test_avancer_avec_delta_t_nul_ne_deplace_pas PASSED [ 84%]
+tests/test_vehicule.py::test_vehicule_arrete_ne_se_deplace_pas PASSED    [ 84%]
+tests/test_vehicule.py::test_arrivee_exacte_en_fin_de_route PASSED       [ 85%]
+tests/test_vehicule.py::test_position_initiale_aux_bornes_acceptee PASSED [ 86%]
+tests/test_vehicule.py::test_delta_t_tres_petit PASSED                   [ 86%]
+tests/test_vehicule.py::test_changer_de_route_sans_deplacement_enregistre_zero_seconde PASSED [ 87%]
+tests/test_vehicule.py::test_position_negative_refusee[-0.1] FAILED      [ 88%]
+tests/test_vehicule.py::test_position_negative_refusee[-100] FAILED      [ 88%]
+tests/test_vehicule.py::test_position_au_dela_de_la_route_refusee FAILED [ 89%]
+tests/test_vehicule.py::test_vitesse_negative_refusee[-1] FAILED         [ 90%]
+tests/test_vehicule.py::test_vitesse_negative_refusee[-0.001] FAILED     [ 90%]
+tests/test_vehicule.py::test_vitesse_non_numerique_refusee[rapide] FAILED [ 91%]
+tests/test_vehicule.py::test_vitesse_non_numerique_refusee[None] FAILED  [ 92%]
+tests/test_vehicule.py::test_vitesse_non_numerique_refusee[valeur2] FAILED [ 92%]
+tests/test_vehicule.py::test_position_non_numerique_refusee FAILED       [ 93%]
+tests/test_vehicule.py::test_avancer_delta_t_negatif_refuse[-1] FAILED   [ 94%]
+tests/test_vehicule.py::test_avancer_delta_t_negatif_refuse[-0.5] FAILED [ 94%]
+tests/test_vehicule.py::test_avancer_delta_t_non_numerique_refuse PASSED [ 95%]
+tests/test_vehicule.py::test_changer_de_route_vers_none_refuse FAILED    [ 96%]
+tests/test_vehicule.py::test_distance_egale_vitesse_fois_temps[30-120] PASSED [ 96%]
+tests/test_vehicule.py::test_distance_egale_vitesse_fois_temps[50-36] PASSED [ 97%]
+tests/test_vehicule.py::test_distance_egale_vitesse_fois_temps[90-3600] PASSED [ 98%]
+tests/test_vehicule.py::test_distance_egale_vitesse_fois_temps[0-10] PASSED [ 98%]
+tests/test_vehicule.py::test_la_position_ne_diminue_jamais PASSED        [ 99%]
+tests/test_vehicule.py::test_somme_des_temps_de_l_historique_egale_temps_total PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_zones_congestion_avant_toute_simulation _________________
+
+    def test_zones_congestion_avant_toute_simulation():
+>       assert Analyseur().zones_congestion() == {}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_analyseur.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <simulateur.analyseur.Analyseur object at 0x7f90d36086e0>
+seuil_densite = 8
+
+    def zones_congestion(self, seuil_densite=8):
+        """Routes dont la densité moyenne dépasse le seuil (véhicules/km)."""
+        resultat = {}
+>       for nom in self.reseau.routes:
+                   ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'routes'
+
+simulateur/analyseur.py:27: AttributeError
+_______________ test_temps_parcours_moyen_avant_toute_simulation _______________
+
+    def test_temps_parcours_moyen_avant_toute_simulation():
+>       assert Analyseur().temps_parcours_moyen() == 0.0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_analyseur.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <simulateur.analyseur.Analyseur object at 0x7f90d37dbd10>
+
+    def temps_parcours_moyen(self):
+        """Temps moyen (secondes) passé sur une route avant de la quitter."""
+>       temps = [t for v in self.reseau.vehicules for (_, t) in v.historique]
+                            ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'vehicules'
+
+simulateur/analyseur.py:36: AttributeError
+______________________ test_resume_avant_toute_simulation ______________________
+
+    def test_resume_avant_toute_simulation():
+>       assert Analyseur().resume() == {
+               ^^^^^^^^^^^^^^^^^^^^
+            "vitesse_moyenne_kmh": 0.0, "temps_parcours_moyen_s": 0.0, "zones_congestion": {}}
+
+tests/test_analyseur.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+simulateur/analyseur.py:42: in resume
+    "temps_parcours_moyen_s": round(self.temps_parcours_moyen(), 1),
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <simulateur.analyseur.Analyseur object at 0x7f90d38f6db0>
+
+    def temps_parcours_moyen(self):
+        """Temps moyen (secondes) passé sur une route avant de la quitter."""
+>       temps = [t for v in self.reseau.vehicules for (_, t) in v.historique]
+                            ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'vehicules'
+
+simulateur/analyseur.py:36: AttributeError
+_______________ test_seuil_de_congestion_non_positif_refuse[-1] ________________
+
+analyseur_rempli = <simulateur.analyseur.Analyseur object at 0x7f90d36e8080>
+seuil = -1
+
+    @pytest.mark.parametrize("seuil", [-1, 0])
+    def test_seuil_de_congestion_non_positif_refuse(analyseur_rempli, seuil):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_analyseur.py:102: Failed
+________________ test_seuil_de_congestion_non_positif_refuse[0] ________________
+
+analyseur_rempli = <simulateur.analyseur.Analyseur object at 0x7f90d36e9520>
+seuil = 0
+
+    @pytest.mark.parametrize("seuil", [-1, 0])
+    def test_seuil_de_congestion_non_positif_refuse(analyseur_rempli, seuil):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_analyseur.py:102: Failed
+_______________ test_identifiants_uniques_apres_deux_generations _______________
+
+reseau_lineaire = <simulateur.reseau.ReseauRoutier object at 0x7f90d36ea6f0>
+
+    def test_identifiants_uniques_apres_deux_generations(reseau_lineaire):
+        reseau_lineaire.generer_vehicules(3)
+        reseau_lineaire.generer_vehicules(3)
+        ids = [v.identifiant for v in reseau_lineaire.vehicules]
+>       assert len(ids) == len(set(ids)) == 6
+E       assert 6 == 3
+E        +  where 6 = len([1, 2, 3, 1, 2, 3])
+E        +  and   3 = len({1, 2, 3})
+E        +    where {1, 2, 3} = set([1, 2, 3, 1, 2, 3])
+
+tests/test_reseau.py:73: AssertionError
+______________ test_vehicule_arrive_en_cul_de_sac_n_est_pas_perdu ______________
+
+reseau_lineaire = <simulateur.reseau.ReseauRoutier object at 0x7f90d36e8d10>
+
+    def test_vehicule_arrive_en_cul_de_sac_n_est_pas_perdu(reseau_lineaire):
+        v = placer(reseau_lineaire, "R2", 0.95)    # R2 mène à C, sans issue
+        reseau_lineaire.mettre_a_jour(60)
+        total = sum(len(r.vehicules) for r in reseau_lineaire.routes.values())
+>       assert total == len(reseau_lineaire.vehicules) == 1
+E       assert 0 == 1
+E        +  where 1 = len([Vehicule(1, R2, 1.90 km)])
+E        +    where [Vehicule(1, R2, 1.90 km)] = <simulateur.reseau.ReseauRoutier object at 0x7f90d36e8d10>.vehicules
+
+tests/test_reseau.py:92: AssertionError
+_________________________ test_route_en_double_refusee _________________________
+
+reseau_lineaire = <simulateur.reseau.ReseauRoutier object at 0x7f90d36ebbc0>
+
+    def test_route_en_double_refusee(reseau_lineaire):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_reseau.py:99: Failed
+________________ test_ajouter_un_objet_qui_n_est_pas_une_route _________________
+
+reseau_lineaire = <simulateur.reseau.ReseauRoutier object at 0x7f90d37dba70>
+
+    def test_ajouter_un_objet_qui_n_est_pas_une_route(reseau_lineaire):
+        with pytest.raises(TypeError):
+>           reseau_lineaire.ajouter_route("R9")
+
+tests/test_reseau.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <simulateur.reseau.ReseauRoutier object at 0x7f90d37dba70>, route = 'R9'
+
+    def ajouter_route(self, route):
+>       self.routes[route.nom] = route
+                    ^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'nom'
+
+simulateur/reseau.py:18: AttributeError
+______________________ test_generer_nombre_negatif_refuse ______________________
+
+reseau_lineaire = <simulateur.reseau.ReseauRoutier object at 0x7f90d360a9f0>
+
+    def test_generer_nombre_negatif_refuse(reseau_lineaire):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_reseau.py:110: Failed
+________________________ test_generer_sans_route_refuse ________________________
+
+    def test_generer_sans_route_refuse():
+        with pytest.raises(ValueError):
+>           ReseauRoutier(graine=1).generer_vehicules(5)
+
+tests/test_reseau.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+simulateur/reseau.py:25: in generer_vehicules
+    route = self.rng.choice(routes)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <random.Random object at 0x22b581b0>, seq = []
+
+    def choice(self, seq):
+        """Choose a random element from a non-empty sequence."""
+    
+        # As an accommodation for NumPy, we don't use "if not seq"
+        # because bool(numpy.array()) raises a ValueError.
+        if not len(seq):
+>           raise IndexError('Cannot choose from an empty sequence')
+E           IndexError: Cannot choose from an empty sequence
+
+/usr/lib/python3.12/random.py:347: IndexError
+_______________________ test_config_sans_section_routes ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5/test_config_sans_section_route0')
+
+    def test_config_sans_section_routes(tmp_path):
+        f = tmp_path / "c.json"
+        f.write_text(json.dumps({"vehicules": {"nombre": 1}}), encoding="utf-8")
+        with pytest.raises(ValueError):
+>           ReseauRoutier.depuis_config(str(f))
+
+tests/test_reseau.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'simulateur.reseau.ReseauRoutier'>
+fichier = '/tmp/pytest-of-root/pytest-5/test_config_sans_section_route0/c.json'
+
+    @classmethod
+    def depuis_config(cls, fichier):
+        with open(fichier, encoding="utf-8") as f:
+            cfg = json.load(f)
+        reseau = cls(graine=cfg["vehicules"].get("graine"))
+>       for r in cfg["routes"]:
+                 ^^^^^^^^^^^^^
+E       KeyError: 'routes'
+
+simulateur/reseau.py:35: KeyError
+_________________________ test_config_route_incomplete _________________________
+
+ecrire_config = <function ecrire_config.<locals>._ecrire at 0x7f90d368a7a0>
+
+    def test_config_route_incomplete(ecrire_config):
+        chemin = ecrire_config([{"nom": "R1", "longueur": 1}], nombre=0)
+        with pytest.raises(ValueError):
+>           ReseauRoutier.depuis_config(chemin)
+
+tests/test_reseau.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'simulateur.reseau.ReseauRoutier'>
+fichier = '/tmp/pytest-of-root/pytest-5/test_config_route_incomplete0/cfg.json'
+
+    @classmethod
+    def depuis_config(cls, fichier):
+        with open(fichier, encoding="utf-8") as f:
+            cfg = json.load(f)
+        reseau = cls(graine=cfg["vehicules"].get("graine"))
+        for r in cfg["routes"]:
+>           reseau.ajouter_route(Route(r["nom"], r["longueur"], r["limite_vitesse"],
+                                                                ^^^^^^^^^^^^^^^^^^^
+                                       r["debut"], r["fin"]))
+E           KeyError: 'limite_vitesse'
+
+simulateur/reseau.py:36: KeyError
+___________________ test_config_nombre_de_vehicules_negatif ____________________
+
+ecrire_config = <function ecrire_config.<locals>._ecrire at 0x7f90d368ab60>
+
+    def test_config_nombre_de_vehicules_negatif(ecrire_config):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_reseau.py:151: Failed
+____________________ test_config_route_avec_longueur_nulle _____________________
+
+ecrire_config = <function ecrire_config.<locals>._ecrire at 0x7f90d368ae80>
+
+    def test_config_route_avec_longueur_nulle(ecrire_config):
+        route = dict(ROUTE_A_B, longueur=0)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_reseau.py:157: Failed
+______________________ test_mettre_a_jour_delta_t_negatif ______________________
+
+reseau_lineaire = <simulateur.reseau.ReseauRoutier object at 0x7f90d36464b0>
+
+    def test_mettre_a_jour_delta_t_negatif(reseau_lineaire):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_reseau.py:162: Failed
+_______________ test_config_route_vers_intersection_non_declaree _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5/test_config_route_vers_interse0')
+
+    def test_config_route_vers_intersection_non_declaree(tmp_path):
+        cfg = {"intersections": ["A"], "routes": [ROUTE_A_B], "vehicules": {"nombre": 0}}
+        f = tmp_path / "c.json"
+        f.write_text(json.dumps(cfg), encoding="utf-8")
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_reseau.py:199: Failed
+_____________ test_vitesse_du_vehicule_adaptee_a_la_nouvelle_route _____________
+
+    def test_vitesse_du_vehicule_adaptee_a_la_nouvelle_route():
+        reseau = ReseauRoutier(graine=1)
+        reseau.ajouter_route(Route("RAPIDE", 1, 100, "A", "B"))
+        reseau.ajouter_route(Route("LENTE", 1, 30, "B", "C"))
+        v = placer(reseau, "RAPIDE", 0.95)
+        reseau.mettre_a_jour(60)
+        assert v.route.nom == "LENTE"
+>       assert v.vitesse <= v.route.limite_vitesse
+E       assert 95.0 <= 30
+E        +  where 95.0 = Vehicule(1, LENTE, 0.00 km).vitesse
+E        +  and   30 = <simulateur.route.Route object at 0x7f90d36ea6c0>.limite_vitesse
+E        +    where <simulateur.route.Route object at 0x7f90d36ea6c0> = Vehicule(1, LENTE, 0.00 km).route
+
+tests/test_reseau.py:210: AssertionError
+____________________ test_longueur_non_positive_refusee[0] _____________________
+
+longueur = 0
+
+    @pytest.mark.parametrize("longueur", [0, -1, -0.5])
+    def test_longueur_non_positive_refusee(longueur):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_route.py:96: Failed
+____________________ test_longueur_non_positive_refusee[-1] ____________________
+
+longueur = -1
+
+    @pytest.mark.parametrize("longueur", [0, -1, -0.5])
+    def test_longueur_non_positive_refusee(longueur):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_route.py:96: Failed
+___________________ test_longueur_non_positive_refusee[-0.5] ___________________
+
+longueur = -0.5
+
+    @pytest.mark.parametrize("longueur", [0, -1, -0.5])
+    def test_longueur_non_positive_refusee(longueur):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_route.py:96: Failed
+________________ test_limite_de_vitesse_non_positive_refusee[0] ________________
+
+limite = 0
+
+    @pytest.mark.parametrize("limite", [0, -10])
+    def test_limite_de_vitesse_non_positive_refusee(limite):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_route.py:102: Failed
+_______________ test_limite_de_vitesse_non_positive_refusee[-10] _______________
+
+limite = -10
+
+    @pytest.mark.parametrize("limite", [0, -10])
+    def test_limite_de_vitesse_non_positive_refusee(limite):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_route.py:102: Failed
+_____________________ test_longueur_non_numerique_refusee ______________________
+
+    def test_longueur_non_numerique_refusee():
+>       with pytest.raises(TypeError):
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_route.py:107: Failed
+______________________ test_limite_non_numerique_refusee _______________________
+
+    def test_limite_non_numerique_refusee():
+>       with pytest.raises(TypeError):
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_route.py:112: Failed
+____________________________ test_nom_vide_refuse[] ____________________________
+
+nom = ''
+
+    @pytest.mark.parametrize("nom", ["", "   "])
+    def test_nom_vide_refuse(nom):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_route.py:118: Failed
+__________________________ test_nom_vide_refuse[   ] ___________________________
+
+nom = '   '
+
+    @pytest.mark.parametrize("nom", ["", "   "])
+    def test_nom_vide_refuse(nom):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_route.py:118: Failed
+______________________ test_intersection_vide_refusee[-B] ______________________
+
+debut = '', fin = 'B'
+
+    @pytest.mark.parametrize("debut,fin", [("", "B"), ("A", "")])
+    def test_intersection_vide_refusee(debut, fin):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_route.py:124: Failed
+______________________ test_intersection_vide_refusee[A-] ______________________
+
+debut = 'A', fin = ''
+
+    @pytest.mark.parametrize("debut,fin", [("", "B"), ("A", "")])
+    def test_intersection_vide_refusee(debut, fin):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_route.py:124: Failed
+___________________________ test_ajouter_none_refuse ___________________________
+
+route = <simulateur.route.Route object at 0x7f90d3647a70>
+
+    def test_ajouter_none_refuse(route):
+        with pytest.raises(ValueError):
+>           route.ajouter_vehicule(None)
+
+tests/test_route.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <simulateur.route.Route object at 0x7f90d3647a70>, vehicule = None
+
+    def ajouter_vehicule(self, vehicule):
+>       vehicule.route = self
+        ^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'route'
+
+simulateur/route.py:25: AttributeError
+________________ test_ajouter_deux_fois_le_meme_vehicule_refuse ________________
+
+route = <simulateur.route.Route object at 0x7f90d36451f0>
+
+    def test_ajouter_deux_fois_le_meme_vehicule_refuse(route):
+        v = Vehicule(1, route)
+        route.ajouter_vehicule(v)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_route.py:136: Failed
+__________________ test_mettre_a_jour_delta_t_negatif_refuse ___________________
+
+route = <simulateur.route.Route object at 0x7f90d3647260>
+
+    def test_mettre_a_jour_delta_t_negatif_refuse(route):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_route.py:142: Failed
+_______________ test_mettre_a_jour_delta_t_non_numerique_refuse ________________
+
+route = <simulateur.route.Route object at 0x7f90d3647380>
+
+    def test_mettre_a_jour_delta_t_non_numerique_refuse(route):
+>       with pytest.raises(TypeError):
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_route.py:147: Failed
+_______________ test_appels_successifs_continuent_la_simulation ________________
+
+config_path = '/home/claude/avant_run/data/config_reseau.json'
+
+    def test_appels_successifs_continuent_la_simulation(config_path):
+        simu = Simulateur(config_path)
+        simu.lancer_simulation(5, 60)
+        an = simu.lancer_simulation(5, 60)
+>       assert max(l["tour"] for l in an.historique) == 10
+E       assert 5 == 10
+E        +  where 5 = max(<generator object test_appels_successifs_continuent_la_simulation.<locals>.<genexpr> at 0x7f90d36853c0>)
+
+tests/test_simulation.py:81: AssertionError
+________________ test_reseau_sans_issue_conserve_les_vehicules _________________
+
+ecrire_config = <function ecrire_config.<locals>._ecrire at 0x7f90d35e4c20>
+
+    def test_reseau_sans_issue_conserve_les_vehicules(ecrire_config):
+        chemin = ecrire_config(CONFIG_SANS_ISSUE, nombre=3, graine=5)
+        simu = Simulateur(chemin)
+        simu.lancer_simulation(50, 600)             # tous les véhicules atteignent B
+>       assert total_sur_routes(simu) == 3
+E       assert 0 == 3
+E        +  where 0 = total_sur_routes(<simulateur.simulation.Simulateur object at 0x7f90d360a420>)
+
+tests/test_simulation.py:90: AssertionError
+__________________ test_nombre_de_tours_non_positif_refuse[0] __________________
+
+config_path = '/home/claude/avant_run/data/config_reseau.json', n_tours = 0
+
+    @pytest.mark.parametrize("n_tours", [0, -1, -100])
+    def test_nombre_de_tours_non_positif_refuse(config_path, n_tours):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_simulation.py:98: Failed
+_________________ test_nombre_de_tours_non_positif_refuse[-1] __________________
+
+config_path = '/home/claude/avant_run/data/config_reseau.json', n_tours = -1
+
+    @pytest.mark.parametrize("n_tours", [0, -1, -100])
+    def test_nombre_de_tours_non_positif_refuse(config_path, n_tours):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_simulation.py:98: Failed
+________________ test_nombre_de_tours_non_positif_refuse[-100] _________________
+
+config_path = '/home/claude/avant_run/data/config_reseau.json', n_tours = -100
+
+    @pytest.mark.parametrize("n_tours", [0, -1, -100])
+    def test_nombre_de_tours_non_positif_refuse(config_path, n_tours):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_simulation.py:98: Failed
+______________________ test_delta_t_non_positif_refuse[0] ______________________
+
+config_path = '/home/claude/avant_run/data/config_reseau.json', delta_t = 0
+
+    @pytest.mark.parametrize("delta_t", [0, -1, -60])
+    def test_delta_t_non_positif_refuse(config_path, delta_t):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_simulation.py:110: Failed
+_____________________ test_delta_t_non_positif_refuse[-1] ______________________
+
+config_path = '/home/claude/avant_run/data/config_reseau.json', delta_t = -1
+
+    @pytest.mark.parametrize("delta_t", [0, -1, -60])
+    def test_delta_t_non_positif_refuse(config_path, delta_t):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_simulation.py:110: Failed
+_____________________ test_delta_t_non_positif_refuse[-60] _____________________
+
+config_path = '/home/claude/avant_run/data/config_reseau.json', delta_t = -60
+
+    @pytest.mark.parametrize("delta_t", [0, -1, -60])
+    def test_delta_t_non_positif_refuse(config_path, delta_t):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_simulation.py:110: Failed
+_____________________ test_afficher_toutes_negatif_refuse ______________________
+
+config_path = '/home/claude/avant_run/data/config_reseau.json'
+
+    def test_afficher_toutes_negatif_refuse(config_path):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_simulation.py:121: Failed
+----------------------------- Captured stdout call -----------------------------
+Tour   1 | véhicules par route : {'R1': 9, 'R2': 7, 'R3': 9, 'R4': 15, 'R5': 6, 'R6': 14}
+Tour   2 | véhicules par route : {'R1': 7, 'R2': 7, 'R3': 9, 'R4': 17, 'R5': 6, 'R6': 14}
+Tour   3 | véhicules par route : {'R1': 10, 'R2': 6, 'R3': 11, 'R4': 16, 'R5': 7, 'R6': 10}
+Tour   4 | véhicules par route : {'R1': 15, 'R2': 8, 'R3': 10, 'R4': 13, 'R5': 7, 'R6': 7}
+Tour   5 | véhicules par route : {'R1': 19, 'R2': 7, 'R3': 8, 'R4': 13, 'R5': 8, 'R6': 5}
+______________ test_parametres_invalides_ne_modifient_pas_l_etat _______________
+
+config_path = '/home/claude/avant_run/data/config_reseau.json'
+
+    def test_parametres_invalides_ne_modifient_pas_l_etat(config_path):
+        simu = Simulateur(config_path)
+        avant = [(v.route.nom, v.position) for v in simu.reseau.vehicules]
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_simulation.py:128: Failed
+_________ test_positions_et_vitesses_respectent_les_limites_du_reseau __________
+
+config_path = '/home/claude/avant_run/data/config_reseau.json'
+
+    def test_positions_et_vitesses_respectent_les_limites_du_reseau(config_path):
+        simu = Simulateur(config_path)
+        for _ in range(40):
+            simu.lancer_simulation(1, 60)
+            for v in simu.reseau.vehicules:
+                assert 0 <= v.position <= v.route.longueur
+>               assert 0 <= v.vitesse <= v.route.limite_vitesse
+E               assert 62.125 <= 50
+E                +  where 62.125 = Vehicule(23, R4, 0.00 km).vitesse
+E                +  and   50 = <simulateur.route.Route object at 0x7f90d3647f20>.limite_vitesse
+E                +    where <simulateur.route.Route object at 0x7f90d3647f20> = Vehicule(23, R4, 0.00 km).route
+
+tests/test_simulation.py:180: AssertionError
+________________ test_export_csv_historique_vide_ne_plante_pas _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5/test_export_csv_historique_vid0')
+
+    def test_export_csv_historique_vide_ne_plante_pas(tmp_path):
+        f = tmp_path / "vide.csv"
+>       exporter_csv(Analyseur(), str(f))
+
+tests/test_sortie.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyseur = <simulateur.analyseur.Analyseur object at 0x7f90d35909e0>
+fichier = '/tmp/pytest-of-root/pytest-5/test_export_csv_historique_vid0/vide.csv'
+
+    def exporter_csv(analyseur, fichier="resultats.csv"):
+        with open(fichier, "w", newline="", encoding="utf-8") as f:
+>           writer = csv.DictWriter(f, fieldnames=analyseur.historique[0].keys())
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^
+E           IndexError: list index out of range
+
+simulateur/export.py:7: IndexError
+__________________ test_console_analyseur_vide_ne_plante_pas ___________________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x7f90d3593950>
+
+    def test_console_analyseur_vide_ne_plante_pas(capsys):
+>       afficher_console(Analyseur())
+
+tests/test_sortie.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+simulateur/affichage.py:8: in afficher_console
+    resume = analyseur.resume()
+             ^^^^^^^^^^^^^^^^^^
+simulateur/analyseur.py:42: in resume
+    "temps_parcours_moyen_s": round(self.temps_parcours_moyen(), 1),
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <simulateur.analyseur.Analyseur object at 0x7f90d3593470>
+
+    def temps_parcours_moyen(self):
+        """Temps moyen (secondes) passé sur une route avant de la quitter."""
+>       temps = [t for v in self.reseau.vehicules for (_, t) in v.historique]
+                            ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'vehicules'
+
+simulateur/analyseur.py:36: AttributeError
+----------------------------- Captured stdout call -----------------------------
+
+=== RAPPORT DE SIMULATION ===
+______________________ test_graphique_sans_donnees_refuse ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5/test_graphique_sans_donnees_re0')
+
+    def test_graphique_sans_donnees_refuse(tmp_path):
+        with pytest.raises(ValueError):
+>           tracer_graphiques(Analyseur(), str(tmp_path / "g.png"))
+
+tests/test_sortie.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyseur = <simulateur.analyseur.Analyseur object at 0x7f90d36e9100>
+fichier = '/tmp/pytest-of-root/pytest-5/test_graphique_sans_donnees_re0/g.png'
+
+    def tracer_graphiques(analyseur, fichier="resultats.png"):
+        fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9, 7), sharex=True)
+>       for nom in analyseur.reseau.routes:
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'routes'
+
+simulateur/affichage.py:19: AttributeError
+_____________________ test_position_negative_refusee[-0.1] _____________________
+
+route = <simulateur.route.Route object at 0x7f90d346c1a0>, position = -0.1
+
+    @pytest.mark.parametrize("position", [-0.1, -100])
+    def test_position_negative_refusee(route, position):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_vehicule.py:95: Failed
+_____________________ test_position_negative_refusee[-100] _____________________
+
+route = <simulateur.route.Route object at 0x7f90d346f170>, position = -100
+
+    @pytest.mark.parametrize("position", [-0.1, -100])
+    def test_position_negative_refusee(route, position):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_vehicule.py:95: Failed
+__________________ test_position_au_dela_de_la_route_refusee ___________________
+
+route = <simulateur.route.Route object at 0x7f90d346fcb0>
+
+    def test_position_au_dela_de_la_route_refusee(route):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_vehicule.py:100: Failed
+______________________ test_vitesse_negative_refusee[-1] _______________________
+
+route = <simulateur.route.Route object at 0x7f90d34a5700>, vitesse = -1
+
+    @pytest.mark.parametrize("vitesse", [-1, -0.001])
+    def test_vitesse_negative_refusee(route, vitesse):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_vehicule.py:106: Failed
+____________________ test_vitesse_negative_refusee[-0.001] _____________________
+
+route = <simulateur.route.Route object at 0x7f90d34a7ec0>, vitesse = -0.001
+
+    @pytest.mark.parametrize("vitesse", [-1, -0.001])
+    def test_vitesse_negative_refusee(route, vitesse):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_vehicule.py:106: Failed
+__________________ test_vitesse_non_numerique_refusee[rapide] __________________
+
+route = <simulateur.route.Route object at 0x7f90d35f22d0>, valeur = 'rapide'
+
+    @pytest.mark.parametrize("valeur", ["rapide", None, [1]])
+    def test_vitesse_non_numerique_refusee(route, valeur):
+>       with pytest.raises(TypeError):
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_vehicule.py:112: Failed
+___________________ test_vitesse_non_numerique_refusee[None] ___________________
+
+route = <simulateur.route.Route object at 0x7f90d346ef90>, valeur = None
+
+    @pytest.mark.parametrize("valeur", ["rapide", None, [1]])
+    def test_vitesse_non_numerique_refusee(route, valeur):
+>       with pytest.raises(TypeError):
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_vehicule.py:112: Failed
+_________________ test_vitesse_non_numerique_refusee[valeur2] __________________
+
+route = <simulateur.route.Route object at 0x7f90d346ec00>, valeur = [1]
+
+    @pytest.mark.parametrize("valeur", ["rapide", None, [1]])
+    def test_vitesse_non_numerique_refusee(route, valeur):
+>       with pytest.raises(TypeError):
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_vehicule.py:112: Failed
+_____________________ test_position_non_numerique_refusee ______________________
+
+route = <simulateur.route.Route object at 0x7f90d34a7740>
+
+    def test_position_non_numerique_refusee(route):
+>       with pytest.raises(TypeError):
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_vehicule.py:117: Failed
+___________________ test_avancer_delta_t_negatif_refuse[-1] ____________________
+
+route = <simulateur.route.Route object at 0x7f90d34a59d0>, delta_t = -1
+
+    @pytest.mark.parametrize("delta_t", [-1, -0.5])
+    def test_avancer_delta_t_negatif_refuse(route, delta_t):
+        v = Vehicule(1, route, vitesse=60)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_vehicule.py:124: Failed
+__________________ test_avancer_delta_t_negatif_refuse[-0.5] ___________________
+
+route = <simulateur.route.Route object at 0x7f90d34a5280>, delta_t = -0.5
+
+    @pytest.mark.parametrize("delta_t", [-1, -0.5])
+    def test_avancer_delta_t_negatif_refuse(route, delta_t):
+        v = Vehicule(1, route, vitesse=60)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_vehicule.py:124: Failed
+____________________ test_changer_de_route_vers_none_refuse ____________________
+
+route = <simulateur.route.Route object at 0x7f90d34a61e0>
+
+    def test_changer_de_route_vers_none_refuse(route):
+        v = Vehicule(1, route)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_vehicule.py:136: Failed
+=========================== short test summary info ============================
+FAILED tests/test_analyseur.py::test_zones_congestion_avant_toute_simulation
+FAILED tests/test_analyseur.py::test_temps_parcours_moyen_avant_toute_simulation
+FAILED tests/test_analyseur.py::test_resume_avant_toute_simulation - Attribut...
+FAILED tests/test_analyseur.py::test_seuil_de_congestion_non_positif_refuse[-1]
+FAILED tests/test_analyseur.py::test_seuil_de_congestion_non_positif_refuse[0]
+FAILED tests/test_reseau.py::test_identifiants_uniques_apres_deux_generations
+FAILED tests/test_reseau.py::test_vehicule_arrive_en_cul_de_sac_n_est_pas_perdu
+FAILED tests/test_reseau.py::test_route_en_double_refusee - Failed: DID NOT R...
+FAILED tests/test_reseau.py::test_ajouter_un_objet_qui_n_est_pas_une_route - ...
+FAILED tests/test_reseau.py::test_generer_nombre_negatif_refuse - Failed: DID...
+FAILED tests/test_reseau.py::test_generer_sans_route_refuse - IndexError: Can...
+FAILED tests/test_reseau.py::test_config_sans_section_routes - KeyError: 'rou...
+FAILED tests/test_reseau.py::test_config_route_incomplete - KeyError: 'limite...
+FAILED tests/test_reseau.py::test_config_nombre_de_vehicules_negatif - Failed...
+FAILED tests/test_reseau.py::test_config_route_avec_longueur_nulle - Failed: ...
+FAILED tests/test_reseau.py::test_mettre_a_jour_delta_t_negatif - Failed: DID...
+FAILED tests/test_reseau.py::test_config_route_vers_intersection_non_declaree
+FAILED tests/test_reseau.py::test_vitesse_du_vehicule_adaptee_a_la_nouvelle_route
+FAILED tests/test_route.py::test_longueur_non_positive_refusee[0] - Failed: D...
+FAILED tests/test_route.py::test_longueur_non_positive_refusee[-1] - Failed: ...
+FAILED tests/test_route.py::test_longueur_non_positive_refusee[-0.5] - Failed...
+FAILED tests/test_route.py::test_limite_de_vitesse_non_positive_refusee[0] - ...
+FAILED tests/test_route.py::test_limite_de_vitesse_non_positive_refusee[-10]
+FAILED tests/test_route.py::test_longueur_non_numerique_refusee - Failed: DID...
+FAILED tests/test_route.py::test_limite_non_numerique_refusee - Failed: DID N...
+FAILED tests/test_route.py::test_nom_vide_refuse[] - Failed: DID NOT RAISE Va...
+FAILED tests/test_route.py::test_nom_vide_refuse[   ] - Failed: DID NOT RAISE...
+FAILED tests/test_route.py::test_intersection_vide_refusee[-B] - Failed: DID ...
+FAILED tests/test_route.py::test_intersection_vide_refusee[A-] - Failed: DID ...
+FAILED tests/test_route.py::test_ajouter_none_refuse - AttributeError: 'NoneT...
+FAILED tests/test_route.py::test_ajouter_deux_fois_le_meme_vehicule_refuse - ...
+FAILED tests/test_route.py::test_mettre_a_jour_delta_t_negatif_refuse - Faile...
+FAILED tests/test_route.py::test_mettre_a_jour_delta_t_non_numerique_refuse
+FAILED tests/test_simulation.py::test_appels_successifs_continuent_la_simulation
+FAILED tests/test_simulation.py::test_reseau_sans_issue_conserve_les_vehicules
+FAILED tests/test_simulation.py::test_nombre_de_tours_non_positif_refuse[0]
+FAILED tests/test_simulation.py::test_nombre_de_tours_non_positif_refuse[-1]
+FAILED tests/test_simulation.py::test_nombre_de_tours_non_positif_refuse[-100]
+FAILED tests/test_simulation.py::test_delta_t_non_positif_refuse[0] - Failed:...
+FAILED tests/test_simulation.py::test_delta_t_non_positif_refuse[-1] - Failed...
+FAILED tests/test_simulation.py::test_delta_t_non_positif_refuse[-60] - Faile...
+FAILED tests/test_simulation.py::test_afficher_toutes_negatif_refuse - Failed...
+FAILED tests/test_simulation.py::test_parametres_invalides_ne_modifient_pas_l_etat
+FAILED tests/test_simulation.py::test_positions_et_vitesses_respectent_les_limites_du_reseau
+FAILED tests/test_sortie.py::test_export_csv_historique_vide_ne_plante_pas - ...
+FAILED tests/test_sortie.py::test_console_analyseur_vide_ne_plante_pas - Attr...
+FAILED tests/test_sortie.py::test_graphique_sans_donnees_refuse - AttributeEr...
+FAILED tests/test_vehicule.py::test_position_negative_refusee[-0.1] - Failed:...
+FAILED tests/test_vehicule.py::test_position_negative_refusee[-100] - Failed:...
+FAILED tests/test_vehicule.py::test_position_au_dela_de_la_route_refusee - Fa...
+FAILED tests/test_vehicule.py::test_vitesse_negative_refusee[-1] - Failed: DI...
+FAILED tests/test_vehicule.py::test_vitesse_negative_refusee[-0.001] - Failed...
+FAILED tests/test_vehicule.py::test_vitesse_non_numerique_refusee[rapide] - F...
+FAILED tests/test_vehicule.py::test_vitesse_non_numerique_refusee[None] - Fai...
+FAILED tests/test_vehicule.py::test_vitesse_non_numerique_refusee[valeur2] - ...
+FAILED tests/test_vehicule.py::test_position_non_numerique_refusee - Failed: ...
+FAILED tests/test_vehicule.py::test_avancer_delta_t_negatif_refuse[-1] - Fail...
+FAILED tests/test_vehicule.py::test_avancer_delta_t_negatif_refuse[-0.5] - Fa...
+FAILED tests/test_vehicule.py::test_changer_de_route_vers_none_refuse - Faile...
+======================== 59 failed, 94 passed in 1.82s =========================
